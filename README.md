@@ -33,7 +33,7 @@ Add this stylesheet inside your HTML `<head>`:
 
 **Official Source URL:**
 
-[https://ian-software.neocities.org/CSS/iPhoneOld/source](https://ian-software.neocities.org/CSS/iPhoneOld/source).html
+[https://ian-software.neocities.org/CSS/iPhoneOld/source](https://ian-software.neocities.org/CSS/iPhoneOld/source)
 
 ## Project
 
