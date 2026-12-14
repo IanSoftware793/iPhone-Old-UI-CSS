@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>iPhone 3G Keyboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    background: #d1d5da;
+}
+
+textarea {
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+    height: 150px;
+    padding: 10px;
+    font-size: 20px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    resize: none;
+}
+
+/* Keyboard fixed to bottom */
+
+.keyboard {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px 3px 15px;
+    background: linear-gradient(#d9dce1, #b4b8c0);
+    box-shadow: 0 -2px 5px rgba(0,0,0,.2);
+    z-index: 1000;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.key {
+    flex: 1;
+    min-width: 0;
+    height: 43px;
+    border: 1px solid #92969c;
+    border-radius: 5px;
+    background: linear-gradient(
+        to bottom,
+        #fff,
+        #f3f3f3 50%,
+        #dedfe1
+    );
+    box-shadow: 0 1px 1px rgba(0,0,0,.3),
+                inset 0 1px white;
+    color: #222;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.key:active {
+    background: #aeb8c9;
+}
+
+.special {
+    background: linear-gradient(#aeb5c0, #7e8795);
+    color: white;
+    border-color: #737b87;
+    text-shadow: 0 -1px #555;
+    font-size: 17px;
+}
+
+.shift, .delete {
+    flex: 1.5;
+}
+
+.space {
+    flex: 4;
+    font-size: 15px;
+}
+
+.return {
+    flex: 1.5;
+    background: linear-gradient(#8fa6c7, #45658e);
+    color: white;
+    border-color: #405777;
+    font-size: 16px;
+}
+
+.bottom {
+    height: 42px;
+}
+</style>
+</head>
+
+<body>
+
+<textarea id="text" placeholder="Type something..."></textarea>
+
+<div class="keyboard">
+
+    <div class="key-row">
+        <button class="key" data-key="q">q</button>
+        <button class="key" data-key="w">w</button>
+        <button class="key" data-key="e">e</button>
+        <button class="key" data-key="r">r</button>
+        <button class="key" data-key="t">t</button>
+        <button class="key" data-key="y">y</button>
+        <button class="key" data-key="u">u</button>
+        <button class="key" data-key="i">i</button>
+        <button class="key" data-key="o">o</button>
+        <button class="key" data-key="p">p</button>
+    </div>
+
+    <div class="key-row">
+        <button class="key" data-key="a">a</button>
+        <button class="key" data-key="s">s</button>
+        <button class="key" data-key="d">d</button>
+        <button class="key" data-key="f">f</button>
+        <button class="key" data-key="g">g</button>
+        <button class="key" data-key="h">h</button>
+        <button class="key" data-key="j">j</button>
+        <button class="key" data-key="k">k</button>
+        <button class="key" data-key="l">l</button>
+    </div>
+
+    <div class="key-row">
+        <button class="key special shift" onclick="shiftKey()">⬆</button>
+        <button class="key" data-key="z">z</button>
+        <button class="key" data-key="x">x</button>
+        <button class="key" data-key="c">c</button>
+        <button class="key" data-key="v">v</button>
+        <button class="key" data-key="b">b</button>
+        <button class="key" data-key="n">n</button>
+        <button class="key" data-key="m">m</button>
+        <button class="key special delete" onclick="backspace()">⌫</button>
+    </div>
+
+    <div class="key-row">
+        <button class="key special bottom" onclick="toggleNumbers()">123</button>
+        <button class="key bottom" onclick="insertText(',')">,</button>
+        <button class="key bottom space" onclick="insertText(' ')">English (US)</button>
+        <button class="key bottom" onclick="insertText('.')">.</button>
+        <button class="key return bottom" onclick="insertText('\n')">return</button>
+    </div>
+
+</div>
+
+<script>
+const input = document.getElementById("text");
+let shifted = false;
+let numbers = false;
+
+function insertText(value) {
+    input.focus();
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    input.setRangeText(value, start, end, "end");
+}
+
+function backspace() {
+    input.focus();
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+
+    if (start !== end) {
+        input.setRangeText("", start, end, "end");
+    } else if (start > 0) {
+        input.setRangeText("", start - 1, start, "end");
+    }
+}
+
+function shiftKey() {
+    shifted = !shifted;
+    document.querySelectorAll("[data-key]").forEach(key => {
+        key.textContent = shifted
+            ? key.dataset.key.toUpperCase()
+            : key.dataset.key;
+    });
+}
+
+function toggleNumbers() {
+    numbers = !numbers;
+    const digits = "1234567890@#$%&*-+()";
+
+    document.querySelectorAll("[data-key]").forEach((key, index) => {
+        key.textContent = numbers
+            ? digits[index] || key.dataset.key
+            : shifted
+                ? key.dataset.key.toUpperCase()
+                : key.dataset.key;
+    });
+
+    document.querySelector(".key.special.bottom").textContent =
+        numbers ? "ABC" : "123";
+}
+
+document.querySelectorAll("[data-key]").forEach(key => {
+    key.onclick = () => insertText(key.textContent);
+});
+</script>
+
+</body>
+</html>
