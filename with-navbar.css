@@ -90,3 +90,25 @@
 	.clear {
 		clear: both;
 	}
+.back {
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    height: 30px;
+    padding: 0 9px;
+    border: 1px solid #405574;
+    border-radius: 6px;
+    color: white;
+    background: linear-gradient(#9eb3ce,#506b91);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bluebutton {
+    background: linear-gradient(#91b4df,#42678f);
+    border: 1px solid #34516e;
+    color: white;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-weight: bold;
+}
